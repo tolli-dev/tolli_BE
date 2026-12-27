@@ -12,6 +12,6 @@ public class VerseService {
     }
 
     public Verse getToday() {
-        return verseRepository.findById(1L).orElseThrow();
+        return verseRepository.findById(1).orElseThrow();
     }
 }
