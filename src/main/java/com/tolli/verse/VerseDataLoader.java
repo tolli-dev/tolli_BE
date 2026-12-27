@@ -16,6 +16,6 @@ public class VerseDataLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        verseRepository.save(new Verse(1, List.of(1), "요한복음 3:16", "하나님이 세상을 이처럼 사랑하사"));
+        verseRepository.save(new Verse(1, List.of(1), List.of(1), List.of(1), List.of(new Word(1, "깨어", "정신을 차리고 경게하여")), "요한복음 3:16", "하나님이 세상을 이처럼 사랑하사"));
     }
 }

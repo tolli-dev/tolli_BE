@@ -17,14 +17,26 @@ public class Verse {
     @JdbcTypeCode(SqlTypes.ARRAY)
     private List<Integer> maskedStep2;
 
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    private List<Integer> maskedStep3;
+
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    private List<Integer> maskedStep4;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    private List<Word> words;
+
     private String reference;
     private String fullText;
 
     protected Verse() {}
 
-    public Verse(Integer id, List<Integer> maskedStep2, String reference, String fullText) {
+    public Verse(Integer id, List<Integer> maskedStep2, List<Integer> maskedStep3, List<Integer> maskedStep4, List<Word> words, String reference, String fullText) {
         this.id = id;
         this.maskedStep2 = maskedStep2;
+        this.maskedStep3 = maskedStep3;
+        this.maskedStep4 = maskedStep4;
+        this.words = words;
         this.reference = reference;
         this.fullText = fullText;
     }
@@ -35,6 +47,18 @@ public class Verse {
 
     public List<Integer> getMaskedStep2() {
         return maskedStep2;
+    }
+
+    public List<Integer> getMaskedStep3() {
+        return maskedStep3;
+    }
+
+    public List<Integer> getMaskedStep4() {
+        return maskedStep4;
+    }
+
+    public List<Word> getWords() {
+        return words;
     }
 
     public String getReference() {
