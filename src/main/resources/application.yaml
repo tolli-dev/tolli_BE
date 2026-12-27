@@ -1,3 +1,7 @@
 spring:
   application:
     name: tolli_BE
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
