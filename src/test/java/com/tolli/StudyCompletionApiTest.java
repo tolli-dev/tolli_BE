@@ -12,6 +12,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.tolli.studyCompletion.StudyCompletionRepository;
+import org.springframework.http.MediaType;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
@@ -19,6 +25,31 @@ class StudyCompletionApiTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private StudyCompletionRepository studyCompletionRepository;
+
+    @Test
+    void 학습_완료를_저장한다() throws Exception {
+        long before = studyCompletionRepository.count();
+
+        mockMvc.perform(post("/studycompletion")
+                        .with(jwt().jwt(j -> j.subject("test-uid-001")))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"verseId\": 1}"))
+                .andExpect(status().isOk());
+
+        assertEquals(before + 1, studyCompletionRepository.count());
+    }
+
+    @Test
+    void 없는_구절이면_404() throws Exception {
+        mockMvc.perform(post("/studycompletion")
+                        .with(jwt().jwt(j -> j.subject("test-uid-001")))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"verseId\": 999}"))
+                .andExpect(status().isNotFound());
+    }
 
     @Test
     void 토큰이_없으면_401() throws Exception {

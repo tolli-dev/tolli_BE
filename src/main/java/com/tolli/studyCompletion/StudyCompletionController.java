@@ -4,6 +4,8 @@ import com.tolli.verse.VerseService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -30,5 +32,10 @@ public class StudyCompletionController {
     @GetMapping("/studycompletion/current")
     public CurrentVerseResponse getMyCurrentVerse(@AuthenticationPrincipal Jwt jwt) {
         return studyCompletionService.getMyCurrentVerse(jwt.getSubject());
+    }
+
+    @PostMapping("/studycompletion")
+    public void create(@AuthenticationPrincipal Jwt jwt, @RequestBody CreateStudyCompletionRequest request) {
+        studyCompletionService.create(jwt.getSubject(), request.verseId());
     }
 }
