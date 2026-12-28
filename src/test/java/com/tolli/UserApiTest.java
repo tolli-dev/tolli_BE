@@ -100,4 +100,16 @@ class UserApiTest {
                             """))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    @Transactional
+    void 탈퇴하면_조회되지_않는다() throws Exception {
+        mockMvc.perform(delete("/users/me")
+                        .with(jwt().jwt(j -> j.subject("test-uid-001"))))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/users/me")
+                        .with(jwt().jwt(j -> j.subject("test-uid-001"))))
+                .andExpect(status().isNotFound());
+    }
 }

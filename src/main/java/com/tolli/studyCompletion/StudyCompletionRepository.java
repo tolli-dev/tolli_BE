@@ -16,4 +16,6 @@ public interface StudyCompletionRepository extends JpaRepository<StudyCompletion
     Optional<StudyCompletion> findFirstByUserIdOrderByCompletedAtDesc(String userId);
 
     Optional<StudyCompletion> findFirstByUserIdAndCompletedAtGreaterThanEqualOrderByCompletedAtDesc(String userId, Instant start);
+
+    void deleteByUserId(String userId);
 }

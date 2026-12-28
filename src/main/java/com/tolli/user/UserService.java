@@ -1,5 +1,7 @@
 package com.tolli.user;
 
+import com.tolli.bookmark.BookmarkRepository;
+import com.tolli.studyCompletion.StudyCompletionRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,9 +13,13 @@ import java.time.Instant;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final StudyCompletionRepository studyCompletionRepository;
+    private final BookmarkRepository bookmarkRepository;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, StudyCompletionRepository studyCompletionRepository, BookmarkRepository bookmarkRepository) {
         this.userRepository = userRepository;
+        this.studyCompletionRepository = studyCompletionRepository;
+        this.bookmarkRepository = bookmarkRepository;
     }
 
     public User getUser(String uid) {
@@ -40,5 +46,13 @@ public class UserService {
     public void updateNickname(String uid, String nickname) {
         User user = getUser(uid);
         user.changeNickname(nickname);
+    }
+
+    @Transactional
+    public void delete(String uid) {
+        User user = getUser(uid);
+        bookmarkRepository.deleteByUserId(uid);
+        studyCompletionRepository.deleteByUserId(uid);
+        userRepository.delete(user);
     }
 }

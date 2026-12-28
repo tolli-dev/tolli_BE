@@ -29,4 +29,9 @@ public class UserController {
     public void updateNickname(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody UpdateNicknameRequest request) {
         userService.updateNickname(jwt.getSubject(), request.nickname());
     }
+
+    @DeleteMapping("/users/me")
+    public void delete(@AuthenticationPrincipal Jwt jwt) {
+        userService.delete(jwt.getSubject());
+    }
 }
