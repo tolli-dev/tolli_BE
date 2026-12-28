@@ -1,6 +1,7 @@
 package com.tolli.verse;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -12,8 +13,8 @@ public class VerseController {
         this.verseService = verseService;
     }
 
-    @GetMapping("/verses/today")
-    public Verse today() {
-        return verseService.getToday();
+    @GetMapping("/verses/{id}")
+    public Verse getVerse(@PathVariable Integer id) {
+        return verseService.getVerse(id);
     }
 }

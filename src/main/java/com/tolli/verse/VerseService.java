@@ -1,6 +1,8 @@
 package com.tolli.verse;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class VerseService {
@@ -11,7 +13,7 @@ public class VerseService {
         this.verseRepository = verseRepository;
     }
 
-    public Verse getToday() {
-        return verseRepository.findById(1).orElseThrow();
+    public Verse getVerse(Integer id) {
+        return verseRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 }
