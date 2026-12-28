@@ -5,3 +5,9 @@ spring:
     hibernate:
       ddl-auto: create
     show-sql: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://securetoken.google.com/tolli-ea4f6
+          audiences: tolli-ea4f6
