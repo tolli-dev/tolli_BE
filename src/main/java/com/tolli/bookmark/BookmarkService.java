@@ -1,6 +1,10 @@
 package com.tolli.bookmark;
 
+import com.tolli.user.User;
+import com.tolli.verse.Verse;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -15,5 +19,9 @@ public class BookmarkService {
 
     public List<Bookmark> getBookmarks(String id) {
         return bookmarkRepository.findByUserId(id);
+    }
+
+    public void delete(String userId, Integer verseId) {
+        bookmarkRepository.deleteById(new BookmarkId(userId, verseId));
     }
 }

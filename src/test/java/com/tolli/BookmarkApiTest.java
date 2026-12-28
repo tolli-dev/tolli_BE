@@ -12,6 +12,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import org.springframework.transaction.annotation.Transactional;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
@@ -33,6 +37,18 @@ class BookmarkApiTest {
         mockMvc.perform(get("/bookmarks")
                         .with(jwt().jwt(j -> j.subject("other-uid"))))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
+    }
+
+    @Test
+    @Transactional
+    void 내_북마크를_지운다() throws Exception {
+        mockMvc.perform(delete("/bookmarks/1")
+                        .with(jwt().jwt(j -> j.subject("test-uid-001"))))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/bookmarks")
+                        .with(jwt().jwt(j -> j.subject("test-uid-001"))))
                 .andExpect(jsonPath("$").isEmpty());
     }
 }
