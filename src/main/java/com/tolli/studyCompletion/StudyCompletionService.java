@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.List;
+import java.util.UUID;
 
 @Service
 public class StudyCompletionService {
@@ -15,15 +17,15 @@ public class StudyCompletionService {
         this.studyCompletionRepository = studyCompletionRepository;
     }
 
-    public StudyCompletion getToday() {
-        return studyCompletionRepository.findAll().getFirst();
-    }
-
     public long getTodayCount() {
         Instant start = LocalDate.now(ZoneId.of("Asia/Seoul"))
                 .atStartOfDay(ZoneId.of("Asia/Seoul"))
                 .toInstant();
 
         return studyCompletionRepository.countByCompletedAtGreaterThanEqual(start);
+    }
+
+    public List<StudyCompletion> getMyCompletions(String id) {
+        return studyCompletionRepository.findByUserId(id);
     }
 }
