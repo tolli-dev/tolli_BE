@@ -1,5 +1,6 @@
 package com.tolli.verse;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -12,21 +13,29 @@ import org.hibernate.type.SqlTypes;
 public class Verse {
 
     @Id
+    @Column(nullable = false)
     private Integer id;
 
     @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(nullable = false)
     private List<Integer> maskedStep2;
 
     @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(nullable = false)
     private List<Integer> maskedStep3;
 
     @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(nullable = false)
     private List<Integer> maskedStep4;
 
     @JdbcTypeCode(SqlTypes.JSON)
+    @Column(nullable = false)
     private List<Word> words;
 
+    @Column(nullable = false, length = 100)
     private String reference;
+
+    @Column(nullable = false, columnDefinition = "text")
     private String fullText;
 
     protected Verse() {}

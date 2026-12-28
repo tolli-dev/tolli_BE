@@ -1,11 +1,13 @@
 package com.tolli.user;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 
 @Component
+@Order(1)
 public class UserDataLoader implements CommandLineRunner {
 
     private final UserRepository userRepository;

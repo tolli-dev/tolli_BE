@@ -9,13 +9,24 @@ import java.time.Instant;
 public class User {
 
     @Id
+    @Column(length = 128)
     private String id;
 
+    @Column(nullable = false, length = 20)
     private String nickname;
+
+    @Column(nullable = false)
     private Instant termsAgreedAt;
+
+    @Column(nullable = false)
     private Instant privacyAgreedAt;
+
+    @Column(nullable = false)
     private Boolean emailMarketingAgreed;
+
     private Instant emailMarketingAgreedAt;
+
+    @Column(nullable = false)
     private Instant createdAt;
 
     protected User() {}

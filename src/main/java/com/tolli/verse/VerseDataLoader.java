@@ -1,11 +1,13 @@
 package com.tolli.verse;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 @Component
+@Order(1)
 public class VerseDataLoader implements CommandLineRunner {
 
     private final VerseRepository verseRepository;
