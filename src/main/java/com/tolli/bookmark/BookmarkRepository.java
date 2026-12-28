@@ -7,4 +7,6 @@ import java.util.List;
 public interface BookmarkRepository extends JpaRepository<Bookmark, BookmarkId> {
 
     List<Bookmark> findByUserId(String userId);
+
+    long countByUserId(String userId);
 }
