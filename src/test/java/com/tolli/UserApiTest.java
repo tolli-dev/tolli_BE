@@ -11,6 +11,11 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import org.springframework.http.MediaType;
+import org.springframework.transaction.annotation.Transactional;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
@@ -31,5 +36,28 @@ class UserApiTest {
                         .with(jwt().jwt(j -> j.subject("test-uid-001"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value("test-uid-001"));
+    }
+
+    @Test
+    @Transactional
+    void 닉네임을_바꾼다() throws Exception {
+        mockMvc.perform(patch("/users/me")
+                        .with(jwt().jwt(j -> j.subject("test-uid-001")))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nickname\": \"새이름\"}"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/users/me")
+                        .with(jwt().jwt(j -> j.subject("test-uid-001"))))
+                .andExpect(jsonPath("$.nickname").value("새이름"));
+    }
+
+    @Test
+    void 빈_닉네임은_400() throws Exception {
+        mockMvc.perform(patch("/users/me")
+                        .with(jwt().jwt(j -> j.subject("test-uid-001")))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nickname\": \"\"}"))
+                .andExpect(status().isBadRequest());
     }
 }

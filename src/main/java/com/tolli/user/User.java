@@ -41,6 +41,10 @@ public class User {
         this.createdAt = createdAt;
     }
 
+    public void changeNickname(String nickname) {
+        this.nickname = nickname;
+    }
+
     public String getId() {
         return id;
     }
