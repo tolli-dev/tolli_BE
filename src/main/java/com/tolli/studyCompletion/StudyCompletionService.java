@@ -6,7 +6,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
-import java.util.UUID;
 
 @Service
 public class StudyCompletionService {
@@ -17,15 +16,25 @@ public class StudyCompletionService {
         this.studyCompletionRepository = studyCompletionRepository;
     }
 
-    public long getTodayCount() {
-        Instant start = LocalDate.now(ZoneId.of("Asia/Seoul"))
-                .atStartOfDay(ZoneId.of("Asia/Seoul"))
-                .toInstant();
+    private Instant todayStart() {
+        ZoneId seoul = ZoneId.of("Asia/Seoul");
+        return LocalDate.now(seoul).atStartOfDay(seoul).toInstant();
+    }
 
+    public long getTodayCount() {
+        Instant start = todayStart();
         return studyCompletionRepository.countByCompletedAtGreaterThanEqual(start);
     }
 
-    public List<StudyCompletion> getMyCompletions(String id) {
-        return studyCompletionRepository.findByUserId(id);
+    public List<StudyCompletion> getMyCompletions(String userId) {
+        return studyCompletionRepository.findByUserId(userId);
+    }
+
+    public CurrentVerseResponse getMyCurrentVerse(String userId) {
+        Instant start = todayStart();
+        return CurrentVerseResponse.from(
+                studyCompletionRepository.findFirstByUserIdAndCompletedAtGreaterThanEqualOrderByCompletedAtDesc(userId, start),
+                studyCompletionRepository.findFirstByUserIdOrderByCompletedAtDesc(userId)
+        );
     }
 }

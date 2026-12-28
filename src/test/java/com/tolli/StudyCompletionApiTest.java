@@ -42,4 +42,22 @@ class StudyCompletionApiTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").isEmpty());
     }
+
+    @Test
+    void 오늘의_구절을_준다() throws Exception {
+        mockMvc.perform(get("/studycompletion/current")
+                        .with(jwt().jwt(j -> j.subject("test-uid-001"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.todayCompletion[0].verse.id").value(1))
+                .andExpect(jsonPath("$.lastCompletion[0].verse.id").value(1));
+    }
+
+    @Test
+    void 기록이_없으면_빈_목록() throws Exception {
+        mockMvc.perform(get("/studycompletion/current")
+                        .with(jwt().jwt(j -> j.subject("other-uid"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.todayCompletion").isEmpty())
+                .andExpect(jsonPath("$.lastCompletion").isEmpty());
+    }
 }

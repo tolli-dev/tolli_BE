@@ -26,4 +26,9 @@ public class StudyCompletionController {
     public List<StudyCompletionResponse> getMyCompletions(@AuthenticationPrincipal Jwt jwt) {
         return studyCompletionService.getMyCompletions(jwt.getSubject()).stream().map(StudyCompletionResponse::from).toList();
     }
+
+    @GetMapping("/studycompletion/current")
+    public CurrentVerseResponse getMyCurrentVerse(@AuthenticationPrincipal Jwt jwt) {
+        return studyCompletionService.getMyCurrentVerse(jwt.getSubject());
+    }
 }
