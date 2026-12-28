@@ -17,4 +17,9 @@ public class StudyCompletionController {
     public StudyCompletion today() {
         return studyCompletionService.getToday();
     }
+
+    @GetMapping("/studycompletion/today/count")
+    public long getTodayCount() {
+        return studyCompletionService.getTodayCount();
+    }
 }
