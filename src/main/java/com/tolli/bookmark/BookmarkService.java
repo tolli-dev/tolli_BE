@@ -2,6 +2,8 @@ package com.tolli.bookmark;
 
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class BookmarkService {
 
@@ -11,7 +13,7 @@ public class BookmarkService {
         this.bookmarkRepository = bookmarkRepository;
     }
 
-    public Bookmark getToday() {
-        return bookmarkRepository.findAll().getFirst();
+    public List<Bookmark> getBookmarks(String id) {
+        return bookmarkRepository.findByUserId(id);
     }
 }
